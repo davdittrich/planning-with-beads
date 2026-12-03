@@ -21,9 +21,9 @@ Planning with Beads replaces volatile file-based planning with a structured, gra
 1. **Initialize Session**:
    The fastest way to start is using the initialization script:
    ```bash
-   ./scripts/init-session.sh "Your Project Goal"
+   ./scripts/init-session.sh
    ```
-   This initializes Beads and scaffolds an Epic with default phases (Discovery, Planning, Implementation, Verification).
+   This initializes Beads only. Write each ticket from the templates (`bd create "<title>" --body-file <file>`); the `bd` wrapper refuses a body that fails them.
 
 2. **Claim and Prime**:
    Find an unblocked task and load context:

@@ -54,7 +54,7 @@ Issues created by gsd-beads `beads-sync` are exempt from this loop and the templ
 Ticket = self-sufficient environment. All logic, schema, constraints inside. Output A → Output B without orchestrator intervention.
 
 ### 1. Epic First
-Complex task? Create Epic FIRST. Use `scripts/init-session.sh` scaffold. Update Epic body using `templates/epic_template.md`.
+Complex task? Create Epic FIRST. `scripts/init-session.sh` only creates the database. Write the Epic body from `templates/epic_template.md` (`bd create "<title>" --type epic --body-file <file>`).
 
 ### 2. Single-purpose Tasks
 One task = one single-purpose ticket. NO bundles.
@@ -137,7 +137,7 @@ GitHub issues, PR descriptions, bug reports. **SYSTEM DIRECTIVE:** STRICTLY enfo
 
 | Goal | Command |
 |------|---------|
-| **Setup Session** | `scripts/init-session.sh "Goal"` |
+| **Setup Session** | `scripts/init-session.sh` |
 | Start Epic | `bd create "Title" --type epic --description "$(cat templates/epic_template.md)"` |
 | Add Task | `bd create "Title" --parent <id> --description "$(cat templates/task_template.md)"` |
 | Validate | `scripts/validate-templates.sh <id>` |

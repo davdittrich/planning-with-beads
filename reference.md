@@ -46,7 +46,7 @@ Store task-level research and findings in task comments (`bd comments add <id>`)
 
 ## Beads Agent Loop
 
-1. **BOOT:** Run `scripts/init-session.sh "Goal"`.
+1. **BOOT:** Run `scripts/init-session.sh` (creates the database only), then write each ticket from its template.
 2. **ANALYZE:** Run `bd ready` + `bd prime`.
 3. **THINK:** Pick unblocked task.
 4. **CLAIM:** `bd update <id> --claim`.

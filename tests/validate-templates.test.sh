@@ -39,6 +39,23 @@ check "near-miss label still validated"     1 "MISSING: ## 1. Goal" "$OLD" '["gs
 check "unrelated label still validated"     1 "MISSING: ## 1. Goal" "$OLD" '["area-x"]'
 check "null labels still validated"         1 "MISSING: ## 1. Goal" "$OLD" 'null'
 
+# stdin mode: `validate-templates.sh -` reads one issue object (or a bd show array) from stdin, no bd call (bin/bd wrapper, obs 0307)
+checkin() { # name expected_exit expected_output_substring body labels
+    out=$(jq -Rs --argjson l "$5" '{id:"x-1",description:.,issue_type:"task",labels:$l}' < "$4" | PATH="$STUB:$PATH" bash "$ROOT/scripts/validate-templates.sh" - 2>&1)
+    code=$?
+    if [ "$code" -ne "$2" ] || ! grep -qF -- "$3" <<<"$out"; then
+        echo "FAIL: $1 (exit $code, want $2; want output '$3')"; echo "$out" | sed 's/^/    /'
+        FAIL=$((FAIL + 1))
+    else
+        echo "PASS: $1"
+    fi
+}
+checkin "stdin: filled ticket passes"       0 "follows template"    "$NEW" '[]'
+checkin "stdin: old I-VI ticket fails"      1 "MISSING: ## 1. Goal" "$OLD" '[]'
+# gsd-beads todo migration (sync.py _todo_description) writes ## Problem/## Solution bodies under a gsd-key:todo-<12 hex> label
+checkin "todo-key labelled ticket skips"    0 "SKIP"                "$OLD" '["area-x","gsd-key:todo-0123456789ab"]'
+checkin "near-miss todo key is validated"   1 "MISSING: ## 1. Goal" "$OLD" '["gsd-key:todo-xyz"]'
+
 sv=$(sed -n 's/^  version: *//p' "$ROOT/SKILL.md" | head -1)
 mv=$(jq -r .version "$ROOT/marketplace.json")
 if [ -n "$sv" ] && [ "$sv" = "$mv" ]; then echo "PASS: SKILL.md and marketplace.json versions agree ($sv)"
